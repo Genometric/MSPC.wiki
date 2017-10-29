@@ -10,7 +10,7 @@ The **coordinate** of a consensus peak is the union of the coordinates of the pe
       chr1    15    25    macs_peak_1    14.6
 
       // The resulting consensus peak 
-      chr1    10    25    mspc_peak_1    20.9
+      chr1    10    25    mspc_peak_1    163.484
 
 - **Value** <br/>
 The value of each consensus peak is `X^2` which is calculated by combining the `p-value`s of the overlapping peaks using [Fisher's combined probability test](https://en.wikipedia.org/wiki/Fisher%27s_method):
