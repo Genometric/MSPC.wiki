@@ -1,4 +1,4 @@
-<a href="packages/ENCODE_Samples.zip">Download</a> a dataset of test peaks (37 MB).<br><br></li>
+<a href="www.bioinformatics.deib.polimi.it/genomic_computing/MSPC/packages/ENCODE_Samples.zip">Download</a> a dataset of test peaks (37 MB).<br><br></li>
 				<ul>
 					<li>Peaks were called using <a href="http://liulab.dfci.harvard.edu/MACS/">MACS2</a> with the arguments: "<code><font size="3">--auto-bimodal -p 0.0001 -g hs</font></code>".</li>
 					<li>BAM files of the test samples were obtained from <a href="https://www.encodeproject.org//">ENCODE</a>:<br><br></li>
