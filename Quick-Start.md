@@ -1,14 +1,11 @@
+## Requirements
+
+* [Download and install](https://www.microsoft.com/net/download) Microsoft .NET Core Runtime.
 
 ## Call Example
 ```shell
 dotnet .\CLI.dll -i rep1.bed -i rep2.bed -r bio -w 1E-4 -s 1E-8
 ```
-
-
-
-## Requirements
-
-* [Download and install](https://www.microsoft.com/net/download) Microsoft .NET Core Runtime.
 
 ## Input
 A BED file for each replicate, containing enriched regions (i.e. peaks) called with a permissive p-value threshold. The columns of the BED files should comply the field order defined on Ensembl: (1) chrom, (2) chromStart, (3) chromEnd, (4) name, and (5) score (p-value). The p-value needs to be in **-Log10(p-value)** format. More columns can be present, but they are not considered.
