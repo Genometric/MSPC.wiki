@@ -1,13 +1,11 @@
-## Call Example:
-    // minimum
-    MSPC -i rep1.bed -i rep2.bed -r bio -s 1E-8 -w 1E-4
+## Call Example (v3 and newer):
+```shell
+// minimum
+dotnet .\CLI.dll -i rep1.bed -i rep2.bed -r bio -s 1E-8 -w 1E-4
     
-    // complete
-    MSPC -i rep1.bed -i rep2.bed -r bio -s 1E-8 -w 1E-4 -g 1E-9 -c 2 -a 0.005
-
-Note that examples are to be executed on Microsoft Windows, for Linux/Mac execution invoke **[mono](http://www.mono-project.com)** before **MSPC**, for instance: 
-
-    mono MSPC -i rep1.bed -i rep2.bed -r bio -s 1E-8 -w 1E-4
+// complete
+dotnet .\CLI.dll -i rep1.bed -i rep2.bed -r bio -s 1E-8 -w 1E-4 -g 1E-9 -c 2 -a 0.005
+```
 
 
 ## Arguments
@@ -22,8 +20,8 @@ Method B: Sample files are listed after the '-i' argument.
 
 Example:
 
-    MSPC -i rep1.bed&rep2.bed&rep3.bed
-    MSPC -i rep1.bed -i rep2.bed -i rep3.bed
+    dotnet .\CLI.dll -i rep1.bed&rep2.bed&rep3.bed
+    dotnet .\CLI.dll -i rep1.bed -i rep2.bed -i rep3.bed
 
 
 ### 2. Replicate Type
@@ -35,8 +33,8 @@ Samples could be biological or technical replicates. The algorithm differentiate
 
 Example:
 
-    MSPC -i rep1.bed -i rep2.bed  -r tec
-    MSPC -i rep1.bed -i rep2.bed -i rep3.bed -r biological
+    dotnet .\CLI.dll -i rep1.bed -i rep2.bed  -r tec
+    dotnet .\CLI.dll -i rep1.bed -i rep2.bed -i rep3.bed -r biological
 
 
 ### 3. Stringency Threshold
@@ -48,7 +46,7 @@ It specifies the threshold for stringent peaks. Any peak with p-value lower than
 
 Example:
 
-    MSPC -i rep1.bed -i rep2.bed -s 1E-8
+    dotnet .\CLI.dll -i rep1.bed -i rep2.bed -s 1E-8
 
 
 ### 4. Weak Threshold
@@ -60,7 +58,7 @@ It specifies the threshold for weak peaks. Any peak with p-value lower than this
 
 Example:
 
-    MSPC -i rep1.bed -i rep2.bed -w 1E-4
+    dotnet .\CLI.dll -i rep1.bed -i rep2.bed -w 1E-4
 
 
 ### 5. Gamma
@@ -72,7 +70,7 @@ It sets the combined stringency threshold. Peaks with combined p-value below thi
 
 Example:
 
-    MSPC -i rep1.bed -i rep2.bed -g 1E-8
+    dotnet .\CLI.dll -i rep1.bed -i rep2.bed -g 1E-8
 
 
 ### 6. C
@@ -84,7 +82,7 @@ It specifies the minimum number of samples where overlapping peaks must be calle
 
 Example:
 
-    MSPC -i rep1.bed -i rep2.bed -c 2
+    dotnet .\CLI.dll -i rep1.bed -i rep2.bed -c 2
 
 
 ### 7. Alpha
@@ -96,24 +94,19 @@ Threshold for Benjamini-Hochberg multiple testing correction.
 
 Example:
 
-    MSPC -i rep1.bed -i rep2.bed -a 0.05
+    dotnet .\CLI.dll -i rep1.bed -i rep2.bed -a 0.05
 
 
 ## Output
 For each sample, the following bed files are created in a folder named as the sample:
 
-| File name | Description |
-| --------- | ----------- |
-| `AOutputSet.bed` | Stringent confirmed and weak confirmed peaks, passing the Benjamini-Hochberg multiple testing correction. |
-| `AOutputSetFalsePositives.bed` | Stringent confirmed and weak confirmed peaks which do not pass the Benjamini-Hochberg multiple testing correction. |
-| `AOutputSetstringentConfirmedpeaks.bed` | Stringent confirmed peaks, passing the Benjamini-Hochberg multiple testing correction. |
-| `AOutputSetweakConfirmedpeaks.bed` | Weak Confirmed peaks, passing the Benjamini-Hochberg multiple testing correction. |
-| `BStringentPeaks.bed` | Peaks with p-value below the stringency threshold. |
-| `CWeakPeaks.bed` | Peaks with p-value above or equal to the stringency threshold and below the weak threshold. |
-| `DConfirmedPeaks.bed` | Stringent and weak confirmed peaks. |
-| `DStringentConfirmedPeaks.bed` | Stringent confirmed peaks. |
-| `DWeakConfirmedPeaks.bed` | Weak confirmed peaks. |
-| `EDiscardedPeaks.bed` | Stringent and weak discarded peaks. |
-| `EStringentDiscardedPeaks.bed` | Stringent discarded peaks. |
-| `EWeakDiscardedPeaks.bed` | Weak discarded peaks. |
+| File name      | Description |
+| -------------- | ----------- |
+| Background     | Peaks with p-value above the weak threshold (i.e., `-w`). | 
+| Confirmed      | Stringent confirmed and weak confirmed peaks. |
+| Discarded      | Stringent and weak discarded peaks. |
+| FalsePositive  | Stringent confirmed and weak confirmed peaks that fail the Benjamini-Hochberg multiple testing correction. |
+| Stringent      | Peaks with p-value below the stringency threshold (i.e., `-s`). |
+| TruePositive   | Stringent confirmed and weak confirmed peaks, passing the Benjamini-Hochberg multiple testing correction. |
+| Weak           | Peaks with p-value above or equal to the stringency threshold (i.e., `-s`) and below the weak threshold (i.e., `-w`). |
 
